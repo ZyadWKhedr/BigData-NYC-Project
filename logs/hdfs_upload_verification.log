@@ -1,0 +1,7 @@
+﻿
+    "=== HDFS DIRECTORY LISTING (hdfs dfs -ls -h /user/bigdata/nyc_taxi/raw/2024/) ==="
+    hdfs dfs -ls -h /user/bigdata/nyc_taxi/raw/2024/
+    ""
+    "=== HDFS BLOCK & HEALTH CHECK (hdfs fsck /user/bigdata/nyc_taxi/raw/2024/ -files -blocks) ==="
+    hdfs fsck /user/bigdata/nyc_taxi/raw/2024/ -files -blocks 2>&1
+

@@ -1,0 +1,28 @@
+# Local raw & processed datasets (stored in HDFS / shared externally)
+data/
+*.parquet
+*.csv
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# PySpark & Hadoop temporary/warehouse directories
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Python virtual environments & cache
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
