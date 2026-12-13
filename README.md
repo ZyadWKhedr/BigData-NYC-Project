@@ -211,14 +211,23 @@ The correctness table and interpretation appear in the notebook.
 
 ## Results
 
-Run the notebook on the full dataset, then add the median times here.
+Median execution times across 1 warm-up + 3 measured runs (`benchmarks/results/df_vs_rdd_benchmarks.csv`):
 
 | Input | DataFrame (s) | RDD (s) | Speedup |
 | :--- | ---: | ---: | ---: |
-| 1 month | | | |
-| 3 months | | | |
-| 6 months | | | |
-| 12 months | | | |
+| 1 month | **2.05** | 21.38 | 10.4× |
+| 3 months | **4.96** | 42.41 | 8.6× |
+| 6 months | **9.33** | 91.42 | 9.8× |
+| 12 months | **21.99** | 164.55 | 7.5× |
+
+Four-way comparison on the unified `PULocationID` zone task (`benchmarks/results/four_way_comparison.csv`):
+
+| Input | Rows | Pandas (s) | PySpark DataFrame (s) | Hadoop MapReduce (s) | PySpark RDD (s) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 1 month | 2,964,624 | **0.80** | 1.54 | 30.39 | 24.05 |
+| 3 months | 9,554,778 | **2.19** | 3.44 | 42.63 | 50.72 |
+| 6 months | 20,332,093 | **4.45** | 7.01 | 60.82 | 91.48 |
+| 12 months | 41,169,720 | **8.90** | 32.09 | 84.48 | 155.15 |
 
 ## Limitations
 
