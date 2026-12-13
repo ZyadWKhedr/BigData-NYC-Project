@@ -22,7 +22,6 @@ derby.log
 # Python virtual environments & cache
 venv/
 .venv/
-# env/ is deliberately NOT ignored: it contains setup_env.ps1
 __pycache__/
 *.py[cod]
 *$py.class

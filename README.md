@@ -35,8 +35,6 @@ BigDataProject/
 │   ├── run_benchmarks.py                   # Orchestrator (warm-up, repeats, validation)
 │   ├── make_charts.py                      # Report charts from benchmarks.csv
 │   └── results/                            # Timings, validation, aggregate outputs, charts
-├── env/
-│   └── setup_env.ps1                       # Reproducible Windows/D: environment setup
 ├── logs/                                   # HDFS / MapReduce / benchmark verification logs
 ├── notebooks/
 │   ├── 01_dataset_verification.ipynb       # Parquet metadata verification (12 files, 41.17M rows)
@@ -69,8 +67,9 @@ median reported, Spark in `local[6]`, output equivalence checked with
 [`documentation/benchmark_methodology.md`](documentation/benchmark_methodology.md).
 
 ```powershell
-# one-time setup (installs the venv, winutils and the 12 parquet files on D:)
-powershell -ExecutionPolicy Bypass -File .\env\setup_env.ps1
+# one-time setup (venv, dependencies, winutils, 12 parquet files)
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 # run the benchmark and build the report charts
 .\.venv\Scripts\python.exe -m benchmarks.run_benchmarks --months 1,3,6,12 --repeats 3

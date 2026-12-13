@@ -93,7 +93,8 @@ the key sets differ or any value exceeds the tolerance. Results are stored in
 ## 6. Reproducing the benchmark
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\env\setup_env.ps1
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m benchmarks.run_benchmarks --months 1,3,6,12 --repeats 3
 .\.venv\Scripts\python.exe -m benchmarks.make_charts
 ```
