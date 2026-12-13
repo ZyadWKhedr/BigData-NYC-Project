@@ -1,0 +1,337 @@
+{
+  "results": [
+    {
+      "pandas_rows": 258,
+      "rdd_rows": 258,
+      "matched_keys": 258,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trip_count": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 1.8347054719924927e-06,
+          "max_rel_diff": 1.6397614190380718e-13,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_fare": {
+          "max_abs_diff": 2.4868995751603507e-13,
+          "max_rel_diff": 6.548926042163925e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 2.842170943040401e-14,
+          "max_rel_diff": 3.1826517556324103e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip": {
+          "max_abs_diff": 9.059419880941277e-14,
+          "max_rel_diff": 1.1790789150194392e-14,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 1,
+      "mapreduce_check": {
+        "mapreduce_rows": 258,
+        "our_rows": 258,
+        "matched_zones": 258,
+        "only_mapreduce": 0,
+        "only_ours": 0,
+        "columns": {
+          "trip_count": {
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0,
+            "mismatched_values": 0
+          },
+          "total_revenue": {
+            "max_abs_diff": 1.8347054719924927e-06,
+            "mean_abs_diff": 8.16188631237197e-09,
+            "mismatched_values": 0
+          },
+          "avg_fare": {
+            "max_abs_diff": 5.000000000521254e-05,
+            "mean_abs_diff": 2.3333598260319467e-05,
+            "mismatched_values": 0
+          },
+          "avg_distance": {
+            "max_abs_diff": 5.000000000077165e-05,
+            "mean_abs_diff": 2.3470659653982195e-05,
+            "mismatched_values": 0
+          },
+          "avg_tip": {
+            "max_abs_diff": 4.999999999999449e-05,
+            "mean_abs_diff": 2.1627036487607367e-05,
+            "mismatched_values": 0
+          }
+        },
+        "trip_count_total_diff": 0,
+        "duplicate_slack": 2,
+        "exact": true,
+        "passed": true,
+        "note": null
+      }
+    },
+    {
+      "pandas_rows": 261,
+      "rdd_rows": 261,
+      "matched_keys": 261,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trip_count": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 7.972121238708496e-07,
+          "max_rel_diff": 2.535269361256303e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_fare": {
+          "max_abs_diff": 5.115907697472721e-13,
+          "max_rel_diff": 8.997732122829198e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 4.440892098500626e-14,
+          "max_rel_diff": 5.732793863605468e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip": {
+          "max_abs_diff": 7.087663789206999e-13,
+          "max_rel_diff": 7.563495159497689e-14,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 3,
+      "mapreduce_check": {
+        "mapreduce_rows": 261,
+        "our_rows": 261,
+        "matched_zones": 261,
+        "only_mapreduce": 0,
+        "only_ours": 0,
+        "columns": {
+          "trip_count": {
+            "max_abs_diff": 1.0,
+            "mean_abs_diff": 0.0038314176245210726,
+            "mismatched_values": 1
+          },
+          "total_revenue": {
+            "max_abs_diff": 23.159999964758754,
+            "mean_abs_diff": 0.08873564224262487,
+            "mismatched_values": 1
+          },
+          "avg_fare": {
+            "max_abs_diff": 4.979887369316316e-05,
+            "mean_abs_diff": 2.2258082264128875e-05,
+            "mismatched_values": 0
+          },
+          "avg_distance": {
+            "max_abs_diff": 4.9686847600760586e-05,
+            "mean_abs_diff": 2.340555805730723e-05,
+            "mismatched_values": 0
+          },
+          "avg_tip": {
+            "max_abs_diff": 4.999999999988347e-05,
+            "mean_abs_diff": 2.2699091387777666e-05,
+            "mismatched_values": 0
+          }
+        },
+        "trip_count_total_diff": 1,
+        "duplicate_slack": 2,
+        "exact": false,
+        "passed": true,
+        "note": "Difference equals exact duplicate rows removed by Person 4's prepare_csv_data.py after filtering; this pipeline does not deduplicate."
+      }
+    },
+    {
+      "pandas_rows": 261,
+      "rdd_rows": 261,
+      "matched_keys": 261,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trip_count": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 3.193318843841553e-05,
+          "max_rel_diff": 4.4643097109778263e-13,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_fare": {
+          "max_abs_diff": 8.455458555545192e-13,
+          "max_rel_diff": 4.8260216613341165e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 9.237055564881302e-14,
+          "max_rel_diff": 8.304595055155123e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip": {
+          "max_abs_diff": 2.9682922786378185e-12,
+          "max_rel_diff": 3.1626122254762335e-13,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 6,
+      "mapreduce_check": {
+        "mapreduce_rows": 261,
+        "our_rows": 261,
+        "matched_zones": 261,
+        "only_mapreduce": 0,
+        "only_ours": 0,
+        "columns": {
+          "trip_count": {
+            "max_abs_diff": 1.0,
+            "mean_abs_diff": 0.0038314176245210726,
+            "mismatched_values": 1
+          },
+          "total_revenue": {
+            "max_abs_diff": 23.159999342635274,
+            "mean_abs_diff": 0.0887357971389781,
+            "mismatched_values": 1
+          },
+          "avg_fare": {
+            "max_abs_diff": 4.9894018619767166e-05,
+            "mean_abs_diff": 2.3104465485170687e-05,
+            "mismatched_values": 0
+          },
+          "avg_distance": {
+            "max_abs_diff": 4.9885658282455836e-05,
+            "mean_abs_diff": 2.4095896119833563e-05,
+            "mismatched_values": 0
+          },
+          "avg_tip": {
+            "max_abs_diff": 4.9999999998107114e-05,
+            "mean_abs_diff": 2.457223848567125e-05,
+            "mismatched_values": 0
+          }
+        },
+        "trip_count_total_diff": 1,
+        "duplicate_slack": 2,
+        "exact": false,
+        "passed": true,
+        "note": "Difference equals exact duplicate rows removed by Person 4's prepare_csv_data.py after filtering; this pipeline does not deduplicate."
+      }
+    },
+    {
+      "pandas_rows": 263,
+      "rdd_rows": 263,
+      "matched_keys": 263,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trip_count": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 0.0001475214958190918,
+          "max_rel_diff": 9.530366504653695e-13,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_fare": {
+          "max_abs_diff": 3.410605131648481e-12,
+          "max_rel_diff": 5.847396802811813e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 4.565237077258644e-13,
+          "max_rel_diff": 2.8634718435844296e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip": {
+          "max_abs_diff": 8.114398042380344e-12,
+          "max_rel_diff": 8.606648902151016e-13,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 12,
+      "mapreduce_check": {
+        "mapreduce_rows": 263,
+        "our_rows": 263,
+        "matched_zones": 263,
+        "only_mapreduce": 0,
+        "only_ours": 0,
+        "columns": {
+          "trip_count": {
+            "max_abs_diff": 1.0,
+            "mean_abs_diff": 0.0076045627376425855,
+            "mismatched_values": 2
+          },
+          "total_revenue": {
+            "max_abs_diff": 23.159998796880245,
+            "mean_abs_diff": 0.17133113798873903,
+            "mismatched_values": 2
+          },
+          "avg_fare": {
+            "max_abs_diff": 4.9804113633200586e-05,
+            "mean_abs_diff": 2.347595523589259e-05,
+            "mismatched_values": 0
+          },
+          "avg_distance": {
+            "max_abs_diff": 4.982078852844296e-05,
+            "mean_abs_diff": 2.4489498090869093e-05,
+            "mismatched_values": 0
+          },
+          "avg_tip": {
+            "max_abs_diff": 4.991212653804311e-05,
+            "mean_abs_diff": 2.4318712447805192e-05,
+            "mismatched_values": 0
+          }
+        },
+        "trip_count_total_diff": 2,
+        "duplicate_slack": 2,
+        "exact": false,
+        "passed": true,
+        "note": "Difference equals exact duplicate rows removed by Person 4's prepare_csv_data.py after filtering; this pipeline does not deduplicate."
+      }
+    }
+  ],
+  "all_passed": true,
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_version": "3.11.7",
+    "pandas_version": "2.2.2",
+    "physical_cores": 6,
+    "logical_cores": 12,
+    "ram_gb": 31.8,
+    "java_home": "C:\\Users\\hp\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.9.9-hotspot\\",
+    "hadoop_home": "D:\\hadoop",
+    "timestamp_utc": "2026-12-13T15:18:06.349529+00:00",
+    "pyarrow_version": "17.0.0"
+  }
+}

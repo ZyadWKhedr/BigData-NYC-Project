@@ -1,0 +1,6 @@
+pandas==2.2.2
+pyarrow==17.0.0
+pyspark==3.5.10
+psutil==7.2.2
+matplotlib==3.9.2
+ipykernel==7.4.0

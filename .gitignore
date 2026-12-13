@@ -4,6 +4,11 @@ data/
 *.csv
 !logs/mapreduce_benchmarks.csv
 
+# Benchmark evidence is part of the report, so keep it despite *.csv above
+!benchmarks/results/*.csv
+!benchmarks/results/outputs/*.csv
+!benchmarks/results/outputs/zone/*.csv
+
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 */.ipynb_checkpoints/
@@ -17,7 +22,7 @@ derby.log
 # Python virtual environments & cache
 venv/
 .venv/
-env/
+# env/ is deliberately NOT ignored: it contains setup_env.ps1
 __pycache__/
 *.py[cod]
 *$py.class

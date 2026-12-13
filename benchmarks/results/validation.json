@@ -1,0 +1,222 @@
+{
+  "task": {
+    "group_keys": [
+      "pickup_hour",
+      "PULocationID"
+    ],
+    "metrics": [
+      "trips",
+      "avg_distance",
+      "avg_duration_min",
+      "avg_speed_mph",
+      "total_revenue",
+      "avg_tip_pct"
+    ],
+    "cleaning": {
+      "year": 2024,
+      "trip_distance": "> 0",
+      "duration_seconds": "60 .. 21600",
+      "fare_amount": ">= 0",
+      "total_amount": "> 0",
+      "tip_amount": ">= 0",
+      "speed_mph": "<= 80"
+    },
+    "aggregation": "sum and count per key, merged with reduceByKey; mean = sum / count",
+    "sort": "hour, PULocationID ascending"
+  },
+  "results": [
+    {
+      "pandas_rows": 5100,
+      "rdd_rows": 5100,
+      "matched_keys": 5100,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trips": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 1.7763568394002505e-14,
+          "max_rel_diff": 1.1003173028512498e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_duration_min": {
+          "max_abs_diff": 2.842170943040401e-14,
+          "max_rel_diff": 9.757205419528627e-16,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_speed_mph": {
+          "max_abs_diff": 1.4210854715202004e-14,
+          "max_rel_diff": 1.2612713798693497e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 6.868503987789154e-09,
+          "max_rel_diff": 7.452405147803133e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip_pct": {
+          "max_abs_diff": 1.4210854715202004e-13,
+          "max_rel_diff": 6.7142259393090495e-15,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 1,
+      "input_rows": 2964624
+    },
+    {
+      "pandas_rows": 5660,
+      "rdd_rows": 5660,
+      "matched_keys": 5660,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trips": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 2.4868995751603507e-14,
+          "max_rel_diff": 2.1600991795344832e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_duration_min": {
+          "max_abs_diff": 5.684341886080802e-14,
+          "max_rel_diff": 2.0407248290990223e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_speed_mph": {
+          "max_abs_diff": 4.263256414560601e-14,
+          "max_rel_diff": 1.8730939661396156e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 2.3748725652694702e-08,
+          "max_rel_diff": 1.1947099905551857e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip_pct": {
+          "max_abs_diff": 1.8189894035458565e-12,
+          "max_rel_diff": 1.3865292719600883e-14,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 3,
+      "input_rows": 9554778
+    },
+    {
+      "pandas_rows": 5918,
+      "rdd_rows": 5918,
+      "matched_keys": 5918,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trips": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 2.4868995751603507e-14,
+          "max_rel_diff": 3.147149912607669e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_duration_min": {
+          "max_abs_diff": 6.394884621840902e-14,
+          "max_rel_diff": 2.8669007071627888e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_speed_mph": {
+          "max_abs_diff": 3.907985046680551e-14,
+          "max_rel_diff": 2.8649899933982917e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 3.157183527946472e-07,
+          "max_rel_diff": 5.517424259752197e-14,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip_pct": {
+          "max_abs_diff": 9.094947017729282e-13,
+          "max_rel_diff": 3.0179078742047166e-14,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 6,
+      "input_rows": 20332093
+    },
+    {
+      "pandas_rows": 6083,
+      "rdd_rows": 6083,
+      "matched_keys": 6083,
+      "pandas_only_keys": 0,
+      "rdd_only_keys": 0,
+      "columns": {
+        "trips": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_distance": {
+          "max_abs_diff": 4.263256414560601e-14,
+          "max_rel_diff": 5.363628259121735e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_duration_min": {
+          "max_abs_diff": 2.6290081223123707e-13,
+          "max_rel_diff": 4.599448132727748e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_speed_mph": {
+          "max_abs_diff": 1.1013412404281553e-13,
+          "max_rel_diff": 5.1470888283545434e-15,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "total_revenue": {
+          "max_abs_diff": 2.5741755962371826e-06,
+          "max_rel_diff": 2.0415042512153043e-13,
+          "mismatched_values": 0,
+          "passed": true
+        },
+        "avg_tip_pct": {
+          "max_abs_diff": 1.0231815394945443e-12,
+          "max_rel_diff": 6.669710977876912e-14,
+          "mismatched_values": 0,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "months": 12,
+      "input_rows": 41169720
+    }
+  ],
+  "all_passed": true
+}

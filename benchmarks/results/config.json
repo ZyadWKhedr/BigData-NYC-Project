@@ -1,0 +1,68 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_version": "3.11.7",
+    "pandas_version": "2.2.2",
+    "physical_cores": 6,
+    "logical_cores": 12,
+    "ram_gb": 31.8,
+    "java_home": "C:\\Users\\hp\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.9.9-hotspot\\",
+    "hadoop_home": "D:\\hadoop",
+    "timestamp_utc": "2026-12-13T13:43:03.359630+00:00",
+    "pyarrow_version": "17.0.0"
+  },
+  "spark": {
+    "master": "local[6]",
+    "startup_seconds": {
+      "1": 5.299,
+      "3": 0.1,
+      "6": 0.104,
+      "12": 0.195
+    },
+    "scan_seconds": {
+      "1": 6.144,
+      "3": 0.356,
+      "6": 0.296,
+      "12": 0.709
+    }
+  },
+  "benchmark": {
+    "months": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "repeats": 3,
+    "warmups": 1,
+    "engines": [
+      "pandas",
+      "rdd"
+    ]
+  },
+  "task": {
+    "group_keys": [
+      "pickup_hour",
+      "PULocationID"
+    ],
+    "metrics": [
+      "trips",
+      "avg_distance",
+      "avg_duration_min",
+      "avg_speed_mph",
+      "total_revenue",
+      "avg_tip_pct"
+    ],
+    "cleaning": {
+      "year": 2024,
+      "trip_distance": "> 0",
+      "duration_seconds": "60 .. 21600",
+      "fare_amount": ">= 0",
+      "total_amount": "> 0",
+      "tip_amount": ">= 0",
+      "speed_mph": "<= 80"
+    },
+    "aggregation": "sum and count per key, merged with reduceByKey; mean = sum / count",
+    "sort": "hour, PULocationID ascending"
+  }
+}
