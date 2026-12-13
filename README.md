@@ -130,6 +130,96 @@ All zone sets match Person 4's reducer output exactly. The only difference is
 preparation removes exact duplicate rows after filtering, while this pipeline
 does not deduplicate. The difference is recorded in `zone_validation.json`.
 
+# PySpark DataFrame vs PySpark RDD Performance
+
+Notebook: `notebooks/06_pyspark_dataframe_vs_rdd_performance.ipynb`
+
+This benchmark runs the same aggregation with the Spark DataFrame API and the RDD API on the NYC Yellow Taxi 2024 data, then compares correctness, execution time and memory use. It extends the Pandas vs RDD comparison in notebook 05.
+
+## Task
+
+For each `(pickup_hour, PULocationID)` pair, compute:
+
+- number of trips
+- average distance, duration and speed
+- total revenue
+- average tip percentage (trips with `fare_amount > 0` only)
+
+Both APIs apply the cleaning rules defined for notebook 05:
+
+- pickup and dropoff times are not null, and pickup is in 2024
+- `trip_distance > 0`
+- duration between 60 seconds and 6 hours
+- `fare_amount >= 0`, `total_amount > 0`, `tip_amount >= 0`
+- speed at most 80 mph
+
+## Implementations
+
+| Step | DataFrame | RDD |
+| :--- | :--- | :--- |
+| Read | `spark.read.parquet` | `spark.read.parquet(...).rdd` |
+| Clean and derive | `filter`, `withColumn` | `flatMap` |
+| Aggregate | `groupBy().agg()` | `reduceByKey` |
+
+The DataFrame code is inside the notebook. The RDD code is `benchmarks/task_rdd.py` and `benchmarks/rdd_ops.py`.
+
+## Requirements
+
+- Python 3.11 and Java 17 (the versions used for notebook 05)
+- the packages in `requirements.txt`
+- on Windows, `winutils.exe` and `hadoop.dll` in `D:\hadoop\bin`
+- the files `data/yellow_tripdata_2024-01.parquet` to `-12.parquet`
+
+The project's Spark settings use a 14 GB driver memory limit and `D:/temp/spark` for temporary files. Change them in `build_spark` in `benchmarks/task_rdd.py` if your machine differs.
+
+## How to run
+
+From the repository root, in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Open the notebook, select the `.venv` kernel and choose **Run All**. For a quick trial, set `SIZES = [1]` in section 1. A trial run overwrites the result files, so finish with the full `[1, 3, 6, 12]` run.
+
+## Method
+
+- Input sizes: 1, 3, 6 and 12 cumulative months
+- One discarded warm-up and three measured runs for each API and size; the median is reported
+- Spark `local[6]` with 6 partitions
+- A new JVM for each API and size
+- Session startup and the standalone parquet scan are recorded but left out of the total time
+- Results must match within `rtol=1e-6` and `atol=1e-6`
+
+## Outputs
+
+Written to `benchmarks/results/`:
+
+| File | Contents |
+| :--- | :--- |
+| `df_vs_rdd_benchmarks.csv` | one row for each measured run |
+| `outputs/dataframe_<N>m.csv` | DataFrame aggregate tables |
+| `charts/df_vs_rdd_*.png` | time, grouped bar, phase and speedup charts |
+
+The correctness table and interpretation appear in the notebook.
+
+## Results
+
+Run the notebook on the full dataset, then add the median times here.
+
+| Input | DataFrame (s) | RDD (s) | Speedup |
+| :--- | ---: | ---: | ---: |
+| 1 month | | | |
+| 3 months | | | |
+| 6 months | | | |
+| 12 months | | | |
+
+## Limitations
+
+- Spark runs in local mode, so this does not measure cluster or network performance.
+- Spark may filter DataFrame rows before repartitioning, while the RDD job repartitions all raw rows first. This optimisation is part of the measured difference.
+- Do not compare memory figures directly with notebook 05, which did not start a new JVM for each measurement.
 > Person 4's wall times were measured on Ubuntu/Hadoop 3.4.3 (8 cores) and
 > exclude the Parquet→CSV preparation, so the three-way table is a reference
 > comparison rather than a controlled experiment on identical hardware.
