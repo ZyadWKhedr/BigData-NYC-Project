@@ -24,6 +24,7 @@ End-to-end **Hadoop Streaming (Python)** implementation for the **NYC Yellow Tax
 * `reducer.py` — Final aggregator computing `PULocationID\ttrip_count,total_revenue,avg_fare,avg_distance,avg_tip` (4-decimal formatting at final output).
 * `run_mapreduce.sh` — Runs Hadoop Streaming jobs on HDFS + YARN, auto-cleans prior HDFS output directories, measures wall-clock time, downloads `part-*` outputs, and logs Job Counters into `logs/mapreduce_benchmarks.csv`.
 * `verify_correctness.py` — Computes chunked Pandas ground truth on the same CSV and verifies exact `trip_count` (`diff == 0`) and float tolerances (`<= 1e-2` for totals, `<= 1e-4` for averages).
+* `make_charts.py` — Generates visual charts (`mapreduce/charts/*.png`) for Combiner shuffle/time reduction, 1m–12m scalability, and top 10 revenue zones.
 
 ---
 

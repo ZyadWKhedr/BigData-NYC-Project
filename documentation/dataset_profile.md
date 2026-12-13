@@ -66,4 +66,3 @@ Preliminary profiling of `yellow_tripdata_2024-01.parquet` (2,964,624 records) i
 * **Negative & Extreme Financial Values:** `fare_amount` ranges from `-$899.00` to `$5,000.00` (mean: `$18.18`, median: `$12.80`), reflecting refunded/disputed transactions and extreme outliers.
 * **Distance & Passenger Anomalies:** `trip_distance` includes zero-mile trips (`min = 0.0`) as well as erroneous GPS spikes (`max = 312,722.3` miles; median = `1.68` miles), and `passenger_count` includes `0` values.
 * **Exact Duplicates:** `0` exact row-level duplicates were detected in the January 2024 partition.
-```[cite: 1, 3, 4]

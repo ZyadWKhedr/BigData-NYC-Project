@@ -8,6 +8,7 @@ data/
 !benchmarks/results/*.csv
 !benchmarks/results/outputs/*.csv
 !benchmarks/results/outputs/zone/*.csv
+!ml_outputs/*.csv
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/

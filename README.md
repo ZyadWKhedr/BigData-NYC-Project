@@ -8,7 +8,7 @@
 
 ## 1. Project Overview
 
-This repository contains the end-to-end distributed data engineering and analytics pipeline for analyzing **41,169,720** NYC Yellow Taxi trip records from 2024 (~660.90 MB compressed Apache Parquet)[cite: 1, 3]. Using **Hadoop HDFS**, **Apache Spark (PySpark DataFrames, Spark SQL, MLlib / Structured Streaming)**, and **Hadoop MapReduce (Python Streaming)**, the project investigates urban mobility demand, spatial corridors, fare and tipping behavior, airport vs. intra-city economics, and traffic congestion bottlenecks[cite: 1, 2].
+This repository contains the end-to-end distributed data engineering and analytics pipeline for analyzing **41,169,720** NYC Yellow Taxi trip records from 2024 (~660.90 MB compressed Apache Parquet). Using **Hadoop HDFS**, **Apache Spark (PySpark DataFrames, Spark SQL, MLlib)**, and **Hadoop MapReduce (Python Streaming)**, the project investigates urban mobility demand, spatial corridors, fare and tipping behavior, airport vs. intra-city economics, and traffic congestion bottlenecks.
 
 ---
 
@@ -25,8 +25,11 @@ BigDataProject/
 │   ├── hdfs_structure.md                   # HDFS directory hierarchy, block layout & fsck report
 │   ├── preprocessing_decisions.md          # Phase 2 cleaning decisions
 │   ├── mapreduce_analysis.md               # Hadoop MapReduce task, design & benchmarks
+│   ├── mllib_analysis.md                   # Phase 4 MLlib regression & evaluation (Person 7)
 │   └── benchmark_methodology.md            # Pandas vs PySpark RDD fairness protocol
-├── mapreduce/                              # Hadoop Streaming job (mapper / combiner / reducer)
+├── mapreduce/                              # Hadoop Streaming job (mapper / combiner / reducer / charts)
+├── eda_outputs/                            # Person 3 EDA visualizations (q1..q5.png)
+├── ml_outputs/                             # Person 7 MLlib metrics & charts
 ├── benchmarks/
 │   ├── common.py                           # Shared workload, cleaning rules, timing helpers
 │   ├── rdd_ops.py                          # Pandas-free worker functions for the RDD job
@@ -40,8 +43,10 @@ BigDataProject/
 │   ├── 01_dataset_verification.ipynb       # Parquet metadata verification (12 files, 41.17M rows)
 │   ├── 02_dataset_exploration.ipynb        # Initial schema, missing value & anomaly profiling
 │   ├── 03_data_cleaning_preprocessing.ipynb # Phase 2 cleaning & feature engineering
-│   ├── 04_exploratory_data_analysis.ipynb  # PySpark / Spark SQL EDA
-│   └── 05_pandas_vs_pyspark_rdd_performance.ipynb # Phase 3 benchmark (executed)
+│   ├── 04_exploratory_data_analysis.ipynb  # PySpark / Spark SQL EDA (executed)
+│   ├── 05_pandas_vs_pyspark_rdd_performance.ipynb # Phase 3 benchmark (executed)
+│   ├── 06_pyspark_dataframe_vs_rdd_performance.ipynb # Phase 3 DataFrame & 4-way evaluation
+│   └── 07_mllib_advanced_analytics.ipynb   # Phase 4 PySpark MLlib fare prediction (executed)
 ├── requirements.txt                        # Python dependencies for the benchmark
 ├── .gitignore
 └── README.md

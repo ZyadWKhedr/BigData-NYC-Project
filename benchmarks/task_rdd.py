@@ -47,10 +47,10 @@ def build_spark(app_name: str = "bda-pandas-vs-rdd") -> tuple[SparkSession, floa
         )
 
     started = now()
-    spark = (
+    builder = (
         SparkSession.builder.appName(app_name)
         .master(SPARK_CORES)
-        .config("spark.driver.memory", "14g")
+        .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "14g"))
         .config("spark.driver.maxResultSize", "2g")
         .config("spark.sql.shuffle.partitions", str(PARTITIONS))
         .config("spark.default.parallelism", str(PARTITIONS))
@@ -60,9 +60,11 @@ def build_spark(app_name: str = "bda-pandas-vs-rdd") -> tuple[SparkSession, floa
         # Windows; disabling it avoids a failed daemon spawn on every task.
         .config("spark.python.use.daemon", "false")
         .config("spark.ui.enabled", "false")
-        .config("spark.local.dir", "D:/temp/spark")
-        .getOrCreate()
     )
+    local_dir = os.environ.get("SPARK_LOCAL_DIR")
+    if local_dir:
+        builder = builder.config("spark.local.dir", local_dir)
+    spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     return spark, now() - started
 

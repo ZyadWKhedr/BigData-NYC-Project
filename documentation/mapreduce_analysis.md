@@ -81,7 +81,9 @@ All five Hadoop Streaming jobs were executed on HDFS + YARN via `mapreduce/run_m
 
 **Interpretation:**
 * Because there are at most 265 NYC Taxi Zones, local map-side aggregation collapses nearly **2.87 million** intermediate records into just **503** partial aggregates (across sort spills), cutting network/disk shuffle traffic from **74.92 MB** down to **32.31 KB** (**99.96% reduction**).
-* Although shuffle volume drops by >99.9%, total wall-clock time drops by **13.88%** (`35.29 s → 30.39 s`) because a substantial portion (~15–20 seconds) of a short single-node YARN job is **fixed framework overhead** (Job submission, ApplicationMaster container allocation, JVM initialization, and HDFS staging). In a multi-node cluster or on larger inputs (such as 12 months), eliminating ~1+ GB of cross-node shuffle traffic yields dramatically larger wall-clock and network gains.
+* **Although shuffle volume drops by >99.9%**, total wall-clock time drops by **13.88%** (`35.29 s → 30.39 s`) because a substantial portion (~15–20 seconds) of a short single-node YARN job is **fixed framework overhead** (Job submission, ApplicationMaster container allocation, JVM initialization, and HDFS staging). In a multi-node cluster or on larger inputs (such as 12 months), eliminating ~1+ GB of cross-node shuffle traffic yields dramatically larger wall-clock and network gains.
+
+![Combiner Impact Chart](../mapreduce/charts/combiner_impact.png)
 
 ### 3.2 Scalability Across Input Sizes (With Combiner Enabled)
 
@@ -96,6 +98,8 @@ All five Hadoop Streaming jobs were executed on HDFS + YARN via `mapreduce/run_m
 1. **Sub-Linear Wall-Clock Scaling:** Scaling the dataset by **13.8×** (from `2.87M` to `39.71M` records) increased total execution time by only **2.78×** (`30.39 s` → `84.48 s`), boosting effective throughput nearly **5×** (from `94k` to `470k rows/s`). This occurs because fixed YARN/JVM startup latency amortizes over larger workloads and Hadoop launches parallel Map tasks across the 7 HDFS blocks (4 YARN vcores concurrently).
 2. **Ultra-Compact Shuffle at Full Scale:** Even at **39.71 million trips (888.3 MB)**, total data shuffled into the Reducer remained only **124.9 KB** (`1,815` records).
 3. **Why `Combine Input > Map Output` on `6m` and `12m`:** On `6m` (`19,675,737` vs `19,673,476`, difference `+2,261`) and `12m` (`39,716,992` vs `39,711,688`, difference `+5,304`), Hadoop ran the Combiner **in two passes**: first during individual Map-side buffer spills (configured `mapreduce.task.io.sort.mb=128`), and a second time during the **spill-merge phase** (`min.num.spills.for.combine >= 3`) before writing the final map output file. Consequently, the intermediate records emitted by the first spill pass were fed into the Combiner again during merge, further compressing `Reduce input records` down to just `1,035` (`6m`) and `1,815` (`12m`).
+
+![MapReduce Scalability Chart](../mapreduce/charts/mapreduce_scalability.png)
 
 ---
 
@@ -131,6 +135,8 @@ Joining the verified full-year MapReduce output (`logs/mr_output_12m_with_combin
 | 6 | `236` | **Upper East Side North** | Manhattan | 1,691,870 | 4.26% | **\$35,739,450.24** | **3.14%** | \$13.69 | 1.97 | \$2.68 |
 | 7 | `162` | **Midtown East** | Manhattan | 1,381,877 | 3.48% | **\$33,973,701.73** | **2.99%** | \$16.22 | 2.33 | \$3.17 |
 | 8 | `186` | **Penn Station/Madison Sq West** | Manhattan | 1,324,620 | 3.34% | **\$33,888,009.90** | **2.98%** | \$17.45 | 2.34 | \$3.23 |
+
+![Top 10 Revenue Zones Chart](../mapreduce/charts/top10_revenue_zones.png)
 
 ### Meaningful Insights
 1. **Airports Drive Disproportionate Revenue Compared to High-Turnover Manhattan Zones:** Although **JFK Airport (`Zone 132`)** and **LaGuardia Airport (`Zone 138`)** represent only **7.89%** of total 2024 trip volume (`3.13M` trips), they generate **21.21% (\$241.26M)** of citywide yellow taxi revenue. Notably, **Upper East Side South (`Zone 237`)** and **JFK Airport (`Zone 132`)** have virtually identical annual trip volumes (~1.87M trips each), yet JFK generates **3.95× more total revenue** (\$154.79M vs. \$39.16M), **4.78× higher average metered fare** (\$64.21 vs. \$13.43), **8.96× longer trips** (15.94 mi vs. 1.78 mi), and **3.54× larger average tips** (\$9.43 vs. \$2.66).

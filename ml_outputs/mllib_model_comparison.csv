@@ -1,0 +1,4 @@
+Model,RMSE_USD,MAE_USD,R2,Train_s,Eval_s
+Linear Regression,4.175,1.9368,0.9416,1.72,0.62
+Random Forest,3.3727,1.377,0.9619,19.03,1.11
+Gradient-Boosted Trees (GBT),3.2856,1.3297,0.9638,36.18,0.86
