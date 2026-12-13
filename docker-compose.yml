@@ -1,0 +1,112 @@
+services:
+
+  # =========================
+  # HADOOP HDFS
+  # =========================
+
+  namenode:
+    image: apache/hadoop:3.5.0
+    container_name: nyc-namenode
+    hostname: namenode
+    user: root
+    ports:
+      - "9870:9870"
+      - "8020:8020"
+    volumes:
+      - namenode_data:/tmp/hadoop-root/dfs/name
+      - ./config:/opt/hadoop/etc/hadoop/custom-config:ro
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    environment:
+      ENSURE_NAMENODE_DIR: /tmp/hadoop-root/dfs/name
+    command:
+      - bash
+      - -c
+      - |
+        if [ ! -d /tmp/hadoop-root/dfs/name/current ]; then
+          hdfs namenode -format -force
+        fi
+        exec hdfs namenode
+    restart: unless-stopped
+    networks:
+      - bigdata
+
+  datanode:
+    image: apache/hadoop:3.5.0
+    container_name: nyc-datanode
+    hostname: datanode
+    user: root
+    depends_on:
+      - namenode
+    volumes:
+      - datanode_data:/tmp/hadoop-root/dfs/data
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    command: ["hdfs", "datanode"]
+    restart: unless-stopped
+    networks:
+      - bigdata
+
+  # =========================
+  # SPARK CLUSTER
+  # =========================
+
+  spark-master:
+    image: apache/spark:3.5.10
+    container_name: nyc-spark-master
+    hostname: spark-master
+    ports:
+      - "7077:7077"
+      - "8081:8080"
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+    networks:
+      - bigdata
+
+  spark-worker:
+    image: apache/spark:3.5.10
+    container_name: nyc-spark-worker
+    hostname: spark-worker
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_WORKER_CORES: 4
+      SPARK_WORKER_MEMORY: 3G
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+    ports:
+      - "8082:8081"
+    networks:
+      - bigdata
+
+  # =========================
+  # PYSPARK CLIENT
+  # =========================
+
+  spark-client:
+    image: apache/spark:3.5.10
+    container_name: nyc-spark-client
+    hostname: spark-client
+    depends_on:
+      - spark-master
+    volumes:
+      - ./config/core-site.xml:/opt/spark/conf/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/spark/conf/hdfs-site.xml:ro
+      - ./notebooks:/workspace
+    environment:
+      HADOOP_CONF_DIR: /opt/spark/conf
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    networks:
+      - bigdata
+
+volumes:
+  namenode_data:
+  datanode_data:
+
+networks:
+  bigdata:
+    driver: bridge
