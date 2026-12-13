@@ -1,0 +1,93 @@
+packageJobJar: [/tmp/hadoop-unjar1290371849434318724/] [] /tmp/streamjob16736271077343794148.jar tmpDir=null
+2026-12-13 13:21:34,744 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at /0.0.0.0:8032
+2026-12-13 13:21:34,900 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at /0.0.0.0:8032
+2026-12-13 13:21:35,099 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/mamo/.staging/job_1797160820203_0002
+2026-12-13 13:21:36,265 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-13 13:21:37,128 INFO mapreduce.JobSubmitter: number of splits:2
+2026-12-13 13:21:37,696 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797160820203_0002
+2026-12-13 13:21:37,696 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 13:21:37,835 INFO conf.Configuration: resource-types.xml not found
+2026-12-13 13:21:37,835 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-13 13:21:37,877 INFO impl.YarnClientImpl: Submitted application application_1797160820203_0002
+2026-12-13 13:21:37,901 INFO mapreduce.Job: The url to track the job: http://MamoLap:8088/proxy/application_1797160820203_0002/
+2026-12-13 13:21:37,902 INFO mapreduce.Job: Running job: job_1797160820203_0002
+2026-12-13 13:21:44,010 INFO mapreduce.Job: Job job_1797160820203_0002 running in uber mode : false
+2026-12-13 13:21:44,011 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 13:21:57,153 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 13:22:02,186 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 13:22:03,198 INFO mapreduce.Job: Job job_1797160820203_0002 completed successfully
+2026-12-13 13:22:03,260 INFO mapreduce.Job: Counters: 54
+	File System Counters
+		FILE: Number of bytes read=33076
+		FILE: Number of bytes written=1011214
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=67088212
+		HDFS: Number of bytes written=10443
+		HDFS: Number of read operations=11
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=2
+		Launched reduce tasks=1
+		Data-local map tasks=2
+		Total time spent by all maps in occupied slots (ms)=42384
+		Total time spent by all reduces in occupied slots (ms)=4874
+		Total time spent by all map tasks (ms)=21192
+		Total time spent by all reduce tasks (ms)=2437
+		Total vcore-milliseconds taken by all map tasks=21192
+		Total vcore-milliseconds taken by all reduce tasks=2437
+		Total megabyte-milliseconds taken by all map tasks=10850304
+		Total megabyte-milliseconds taken by all reduce tasks=1247744
+	Map-Reduce Framework
+		Map input records=2869916
+		Map output records=2869915
+		Map output bytes=72823639
+		Map output materialized bytes=33082
+		Input split bytes=244
+		Combine input records=2869915
+		Combine output records=503
+		Reduce input groups=258
+		Reduce shuffle bytes=33082
+		Reduce input records=503
+		Reduce output records=258
+		Spilled Records=1006
+		Shuffled Maps =2
+		Failed Shuffles=0
+		Merged Map outputs=2
+		GC time elapsed (ms)=118
+		CPU time spent (ms)=11450
+		Physical memory (bytes) snapshot=940511232
+		Virtual memory (bytes) snapshot=6924926976
+		Total committed heap usage (bytes)=611319808
+		Peak Map Physical memory (bytes)=377618432
+		Peak Map Virtual memory (bytes)=2305724416
+		Peak Reduce Physical memory (bytes)=198451200
+		Peak Reduce Virtual memory (bytes)=2313953280
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=67087968
+	File Output Format Counters 
+		Bytes Written=10443
+2026-12-13 13:22:03,261 INFO streaming.StreamJob: Output directory: /user/bigdata/nyc_taxi/results/mapreduce/out_1m_with_combiner
+
+=== BENCHMARK SUMMARY (1m_with_combiner) ===
+Job ID:                 job_1797160820203_0002
+Wall-Clock Time (sec):  30.39
+Map input records:      2869916
+Map output records:     2869915
+Combine input records:  2869915
+Combine output records: 503
+Reduce input records:   503
+Reduce output records:  258
+HDFS bytes read:        67088212
+Reduce shuffle bytes:   33082
+Output TSV saved to:    /home/mamo/Data/Faculty/4th/First_Term/Big Data Analytics/Project/BigData-NYC-Project/logs/mr_output_1m_with_combiner.tsv

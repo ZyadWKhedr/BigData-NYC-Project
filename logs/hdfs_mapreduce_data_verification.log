@@ -1,0 +1,95 @@
+=== HDFS UPLOAD VERIFICATION LOG (2026-12-13 04:43:12 EET) ===
+
+=== 1. RAW PARQUET FILES (hdfs dfs -ls -h /user/bigdata/nyc_taxi/raw/2024/) ===
+Found 12 items
+-rw-r--r--   1 mamo supergroup     47.6 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-01.parquet
+-rw-r--r--   1 mamo supergroup     48.0 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-02.parquet
+-rw-r--r--   1 mamo supergroup     57.3 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-03.parquet
+-rw-r--r--   1 mamo supergroup     56.4 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-04.parquet
+-rw-r--r--   1 mamo supergroup     59.7 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-05.parquet
+-rw-r--r--   1 mamo supergroup     57.1 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-06.parquet
+-rw-r--r--   1 mamo supergroup     49.9 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-07.parquet
+-rw-r--r--   1 mamo supergroup     48.7 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-08.parquet
+-rw-r--r--   1 mamo supergroup     58.3 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-09.parquet
+-rw-r--r--   1 mamo supergroup     61.4 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-10.parquet
+-rw-r--r--   1 mamo supergroup     57.8 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-11.parquet
+-rw-r--r--   1 mamo supergroup     58.7 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/raw/2024/yellow_tripdata_2024-12.parquet
+
+=== 2. PROCESSED CSV FILES FOR MAPREDUCE (hdfs dfs -ls -h /user/bigdata/nyc_taxi/processed/csv/) ===
+Found 4 items
+-rw-r--r--   1 mamo supergroup    888.3 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/processed/csv/trips_12m.csv
+-rw-r--r--   1 mamo supergroup     64.0 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/processed/csv/trips_1m.csv
+-rw-r--r--   1 mamo supergroup    205.6 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/processed/csv/trips_3m.csv
+-rw-r--r--   1 mamo supergroup    439.8 M 2026-12-13 04:43 /user/bigdata/nyc_taxi/processed/csv/trips_6m.csv
+
+=== 3. HDFS DISK USAGE SUMMARY (hdfs dfs -du -h /user/bigdata/nyc_taxi/) ===
+1.6 G    1.6 G    /user/bigdata/nyc_taxi/processed
+660.9 M  660.9 M  /user/bigdata/nyc_taxi/raw
+0        0        /user/bigdata/nyc_taxi/results
+
+=== 4. HDFS HEALTH & BLOCK REPORT FOR PROCESSED CSVs (hdfs fsck /user/bigdata/nyc_taxi/processed/csv/ -files -blocks) ===
+Connecting to namenode via http://localhost:9870/fsck?ugi=mamo&files=1&blocks=1&path=%2Fuser%2Fbigdata%2Fnyc_taxi%2Fprocessed%2Fcsv
+FSCK started by mamo (auth:SIMPLE) from /127.0.0.1 for path /user/bigdata/nyc_taxi/processed/csv at Sun Dec 13 04:43:19 EET 2026
+
+/user/bigdata/nyc_taxi/processed/csv <dir>
+/user/bigdata/nyc_taxi/processed/csv/trips_12m.csv 931481391 bytes, replicated: replication=1, 7 block(s):  OK
+0. BP-1344889209-127.0.1.1-1797128735033:blk_1073741837_1013 len=134217728 Live_repl=1
+1. BP-1344889209-127.0.1.1-1797128735033:blk_1073741838_1014 len=134217728 Live_repl=1
+2. BP-1344889209-127.0.1.1-1797128735033:blk_1073741839_1015 len=134217728 Live_repl=1
+3. BP-1344889209-127.0.1.1-1797128735033:blk_1073741840_1016 len=134217728 Live_repl=1
+4. BP-1344889209-127.0.1.1-1797128735033:blk_1073741841_1017 len=134217728 Live_repl=1
+5. BP-1344889209-127.0.1.1-1797128735033:blk_1073741842_1018 len=134217728 Live_repl=1
+6. BP-1344889209-127.0.1.1-1797128735033:blk_1073741843_1019 len=126175023 Live_repl=1
+
+/user/bigdata/nyc_taxi/processed/csv/trips_1m.csv 67083872 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1344889209-127.0.1.1-1797128735033:blk_1073741844_1020 len=67083872 Live_repl=1
+
+/user/bigdata/nyc_taxi/processed/csv/trips_3m.csv 215624695 bytes, replicated: replication=1, 2 block(s):  OK
+0. BP-1344889209-127.0.1.1-1797128735033:blk_1073741845_1021 len=134217728 Live_repl=1
+1. BP-1344889209-127.0.1.1-1797128735033:blk_1073741846_1022 len=81406967 Live_repl=1
+
+/user/bigdata/nyc_taxi/processed/csv/trips_6m.csv 461130937 bytes, replicated: replication=1, 4 block(s):  OK
+0. BP-1344889209-127.0.1.1-1797128735033:blk_1073741847_1023 len=134217728 Live_repl=1
+1. BP-1344889209-127.0.1.1-1797128735033:blk_1073741848_1024 len=134217728 Live_repl=1
+2. BP-1344889209-127.0.1.1-1797128735033:blk_1073741849_1025 len=134217728 Live_repl=1
+3. BP-1344889209-127.0.1.1-1797128735033:blk_1073741850_1026 len=58477753 Live_repl=1
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	1675320895 B
+ Total files:	4
+ Total blocks (validated):	14 (avg. block size 119665778 B)
+ Minimally replicated blocks:	14 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 13 04:43:19 EET 2026 in 26 milliseconds
+
+
+The filesystem under path '/user/bigdata/nyc_taxi/processed/csv' is HEALTHY

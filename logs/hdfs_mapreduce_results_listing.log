@@ -1,0 +1,18 @@
+=== HDFS MAPREDUCE RESULTS LISTING (2026-12-13 13:25:23 EET) ===
+Command: hdfs dfs -ls -h -R /user/bigdata/nyc_taxi/results/mapreduce
+
+drwxr-xr-x   - mamo supergroup          0 2026-12-13 13:25 /user/bigdata/nyc_taxi/results/mapreduce/out_12m_with_combiner
+-rw-r--r--   1 mamo supergroup          0 2026-12-13 13:25 /user/bigdata/nyc_taxi/results/mapreduce/out_12m_with_combiner/_SUCCESS
+-rw-r--r--   1 mamo supergroup     11.0 K 2026-12-13 13:25 /user/bigdata/nyc_taxi/results/mapreduce/out_12m_with_combiner/part-00000
+drwxr-xr-x   - mamo supergroup          0 2026-12-13 13:21 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_no_combiner
+-rw-r--r--   1 mamo supergroup          0 2026-12-13 13:21 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_no_combiner/_SUCCESS
+-rw-r--r--   1 mamo supergroup     10.2 K 2026-12-13 13:21 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_no_combiner/part-00000
+drwxr-xr-x   - mamo supergroup          0 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_with_combiner
+-rw-r--r--   1 mamo supergroup          0 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_with_combiner/_SUCCESS
+-rw-r--r--   1 mamo supergroup     10.2 K 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_1m_with_combiner/part-00000
+drwxr-xr-x   - mamo supergroup          0 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_3m_with_combiner
+-rw-r--r--   1 mamo supergroup          0 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_3m_with_combiner/_SUCCESS
+-rw-r--r--   1 mamo supergroup     10.6 K 2026-12-13 13:22 /user/bigdata/nyc_taxi/results/mapreduce/out_3m_with_combiner/part-00000
+drwxr-xr-x   - mamo supergroup          0 2026-12-13 13:23 /user/bigdata/nyc_taxi/results/mapreduce/out_6m_with_combiner
+-rw-r--r--   1 mamo supergroup          0 2026-12-13 13:23 /user/bigdata/nyc_taxi/results/mapreduce/out_6m_with_combiner/_SUCCESS
+-rw-r--r--   1 mamo supergroup     10.8 K 2026-12-13 13:23 /user/bigdata/nyc_taxi/results/mapreduce/out_6m_with_combiner/part-00000

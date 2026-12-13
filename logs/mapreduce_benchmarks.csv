@@ -1,0 +1,6 @@
+run_name,split,combiner,wall_time_sec,map_input_records,map_output_records,combine_input_records,combine_output_records,reduce_input_records,reduce_output_records,hdfs_bytes_read,reduce_shuffle_bytes,job_id
+1m_no_combiner,1m,no_combiner,35.29,2869916,2869915,0,0,2869915,258,67088212,78563481,job_1797160820203_0001
+1m_with_combiner,1m,with_combiner,30.39,2869916,2869915,2869915,503,503,258,67088212,33082,job_1797160820203_0002
+3m_with_combiner,3m,with_combiner,42.63,9212083,9212082,9212082,1017,1017,261,215629035,70149,job_1797160820203_0003
+6m_with_combiner,6m,with_combiner,60.82,19673477,19673476,19675737,3296,1035,261,461143713,72421,job_1797160820203_0004
+12m_with_combiner,12m,with_combiner,84.48,39711689,39711688,39716992,7119,1815,263,931506828,127867,job_1797160820203_0005

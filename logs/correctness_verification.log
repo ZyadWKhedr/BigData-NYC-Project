@@ -1,0 +1,128 @@
+========================================================================
+MAPREDUCE FULL CORRECTNESS VERIFICATION LOG (2026-12-13 13:33:53 EET)
+========================================================================
+
+=== 0. DIRECT COMPARISON: 1m_no_combiner vs 1m_with_combiner ===
+Zones compared         : 258 (exact key set match: True)
+Byte-identical lines   : 256 / 258
+Max Diff trip_count    : 0 (exact match)
+Max Diff total_revenue : 0.000000 (exact match)
+Max Diff avg_fare      : 0.000100 (IEEE-754 midpoint rounding <= 0.0001)
+Max Diff avg_distance  : 0.000100 (IEEE-754 midpoint rounding <= 0.0001)
+Max Diff avg_tip       : 0.000000 (exact match)
+STATUS                 : PASS (Numerically Equivalent)
+
+========================================================================
+VERIFYING: 1m_no_combiner against data/csv/trips_1m.csv
+========================================================================
+=== MAPREDUCE CORRECTNESS VERIFICATION ===
+Input CSV          : data/csv/trips_1m.csv (max_rows=ALL)
+MR Output          : logs/mr_output_1m_no_combiner.tsv
+Zones Checked      : MR=258 | Pandas=258 | Exact Match=True
+Total Trips        : MR=2,869,915 | Pandas=2,869,915
+Max Diff trip_count: 0 (required: == 0)
+Max Diff revenue   : 0.000000 (tol: <= 0.01)
+Max Diff avg_fare  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_dist  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_tip   : 0.000050 (tol: <= 0.0001)
+STATUS             : PASS
+
+Top 5 Zones by Trip Count:
+ PULocationID  mr_trip_count  mr_total_revenue  mr_avg_fare  mr_avg_distance  mr_avg_tip
+          161         140153        3356501.27      15.4951           2.3265      3.1261
+          237         140124        2771930.23      12.3748           1.7073      2.6220
+          132         138466       11188856.20      62.7965          15.8379      9.1908
+          236         133973        2714065.71      12.8585           1.8709      2.6761
+          162         104350        2434378.56      15.0662           2.2589      3.0625
+
+========================================================================
+VERIFYING: 1m_with_combiner against data/csv/trips_1m.csv
+========================================================================
+=== MAPREDUCE CORRECTNESS VERIFICATION ===
+Input CSV          : data/csv/trips_1m.csv (max_rows=ALL)
+MR Output          : logs/mr_output_1m_with_combiner.tsv
+Zones Checked      : MR=258 | Pandas=258 | Exact Match=True
+Total Trips        : MR=2,869,915 | Pandas=2,869,915
+Max Diff trip_count: 0 (required: == 0)
+Max Diff revenue   : 0.000000 (tol: <= 0.01)
+Max Diff avg_fare  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_dist  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_tip   : 0.000050 (tol: <= 0.0001)
+STATUS             : PASS
+
+Top 5 Zones by Trip Count:
+ PULocationID  mr_trip_count  mr_total_revenue  mr_avg_fare  mr_avg_distance  mr_avg_tip
+          161         140153        3356501.27      15.4951           2.3265      3.1261
+          237         140124        2771930.23      12.3748           1.7073      2.6220
+          132         138466       11188856.20      62.7965          15.8379      9.1908
+          236         133973        2714065.71      12.8585           1.8709      2.6761
+          162         104350        2434378.56      15.0662           2.2589      3.0625
+
+========================================================================
+VERIFYING: 3m_with_combiner against data/csv/trips_3m.csv
+========================================================================
+=== MAPREDUCE CORRECTNESS VERIFICATION ===
+Input CSV          : data/csv/trips_3m.csv (max_rows=ALL)
+MR Output          : logs/mr_output_3m_with_combiner.tsv
+Zones Checked      : MR=261 | Pandas=261 | Exact Match=True
+Total Trips        : MR=9,212,082 | Pandas=9,212,082
+Max Diff trip_count: 0 (required: == 0)
+Max Diff revenue   : 0.000000 (tol: <= 0.01)
+Max Diff avg_fare  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_dist  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_tip   : 0.000050 (tol: <= 0.0001)
+STATUS             : PASS
+
+Top 5 Zones by Trip Count:
+ PULocationID  mr_trip_count  mr_total_revenue  mr_avg_fare  mr_avg_distance  mr_avg_tip
+          161         442070       10765430.26      15.8757           2.3662      3.1593
+          237         430024        8670288.48      12.7142           1.7659      2.6359
+          132         408728       33459782.20      63.4829          15.9693      9.3709
+          236         407263        8412221.46      13.2273           1.9361      2.6785
+          162         327988        7789397.73      15.4350           2.2924      3.1022
+
+========================================================================
+VERIFYING: 6m_with_combiner against data/csv/trips_6m.csv
+========================================================================
+=== MAPREDUCE CORRECTNESS VERIFICATION ===
+Input CSV          : data/csv/trips_6m.csv (max_rows=ALL)
+MR Output          : logs/mr_output_6m_with_combiner.tsv
+Zones Checked      : MR=261 | Pandas=261 | Exact Match=True
+Total Trips        : MR=19,673,476 | Pandas=19,673,476
+Max Diff trip_count: 0 (required: == 0)
+Max Diff revenue   : 0.000000 (tol: <= 0.01)
+Max Diff avg_fare  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_dist  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_tip   : 0.000050 (tol: <= 0.0001)
+STATUS             : PASS
+
+Top 5 Zones by Trip Count:
+ PULocationID  mr_trip_count  mr_total_revenue  mr_avg_fare  mr_avg_distance  mr_avg_tip
+          161         931685       23154942.57      16.3774           2.3978      3.1641
+          237         927880       19020336.69      13.0419           1.7839      2.6328
+          132         867839       71529957.61      63.9216          15.9563      9.3856
+          236         862080       18102687.12      13.5821           1.9708      2.6598
+          162         685255       16611262.89      15.9062           2.3248      3.1333
+
+========================================================================
+VERIFYING: 12m_with_combiner against data/csv/trips_12m.csv
+========================================================================
+=== MAPREDUCE CORRECTNESS VERIFICATION ===
+Input CSV          : data/csv/trips_12m.csv (max_rows=ALL)
+MR Output          : logs/mr_output_12m_with_combiner.tsv
+Zones Checked      : MR=263 | Pandas=263 | Exact Match=True
+Total Trips        : MR=39,711,688 | Pandas=39,711,688
+Max Diff trip_count: 0 (required: == 0)
+Max Diff revenue   : 0.000100 (tol: <= 0.01)
+Max Diff avg_fare  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_dist  : 0.000050 (tol: <= 0.0001)
+Max Diff avg_tip   : 0.000050 (tol: <= 0.0001)
+STATUS             : PASS
+
+Top 5 Zones by Trip Count:
+ PULocationID  mr_trip_count  mr_total_revenue  mr_avg_fare  mr_avg_distance  mr_avg_tip
+          237        1872264      3.915928e+07      13.4307           1.7795      2.6642
+          132        1871878      1.547910e+08      64.2075          15.9430      9.4281
+          161        1862200      4.702000e+07      16.7590           2.4066      3.1920
+          236        1691870      3.573945e+07      13.6863           1.9664      2.6815
+          162        1381877      3.397370e+07      16.2216           2.3276      3.1683
